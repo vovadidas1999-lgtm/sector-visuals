@@ -93,7 +93,15 @@ public class SectorVisual implements ClientModInitializer {
         while (menuKey.consumeClick()) if (mc.screen == null) mc.setScreen(new MenuScreen());
         while (emoteKey.consumeClick()) playEmote();
         while (friendsKey.consumeClick()) if (mc.screen == null && mc.player != null) mc.setScreen(new FriendsScreen(null));
-        while (markMenuKey.consumeClick()) if (mc.screen == null && mc.player != null) mc.setScreen(new MarkScreen(null));
+        if (Config.get("markmenu.mode", "press").equals("hold")) {
+            while (markMenuKey.consumeClick()) { }
+            if (markMenuKey.isDown() && mc.screen == null && mc.player != null) mc.setScreen(new MarkScreen(null));
+            else if (!markMenuKey.isDown() && mc.screen instanceof MarkScreen) mc.setScreen(null);
+        } else {
+            while (markMenuKey.consumeClick()) {
+                if (mc.screen == null && mc.player != null) mc.setScreen(new MarkScreen(null));
+            }
+        }
         while (markKey.consumeClick()) if (mc.screen == null && mc.player != null) Social.placeMark(Config.get("mark.kind", "here"));
         if (askProfile > 0 && --askProfile == 0) Social.askProfile();
         Social.expire();

@@ -36,6 +36,11 @@ public class MarkScreen extends Screen {
             b.setMessage(Component.literal("Нажмите клавишу... (Esc — отмена)"));
         }).bounds(width / 2 - 110, y, 220, 20).build());
         y += 24;
+        addRenderableWidget(Button.builder(modeLabel(), b -> {
+            Config.set("markmenu.mode", Config.get("markmenu.mode", "press").equals("hold") ? "press" : "hold");
+            b.setMessage(modeLabel());
+        }).bounds(width / 2 - 110, y, 220, 20).build());
+        y += 24;
         addRenderableWidget(Button.builder(Component.literal("Поставить метку сейчас"), b -> {
             minecraft.setScreen(null);
             Social.placeMark(current());
@@ -50,6 +55,11 @@ public class MarkScreen extends Screen {
 
     private Component keyLabel() {
         return Component.literal("Кнопка метки: ").append(SectorVisual.markKey.getTranslatedKeyMessage());
+    }
+
+    private Component modeLabel() {
+        return Component.literal("Меню меток: "
+                + (Config.get("markmenu.mode", "press").equals("hold") ? "удерживать" : "открыть нажатием"));
     }
 
     @Override

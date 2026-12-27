@@ -80,6 +80,8 @@ public class MenuScreen extends Screen {
         }
         g.fill(x + 86, y + 168, x + 312, y + 186, 0xFF202030);
         g.drawCenteredString(font, "Расположить HUD", x + 199, y + 173, 0xFFFFFFFF);
+        g.fill(x + 86, y + 188, x + 312, y + 204, 0xFF202030);
+        g.drawCenteredString(font, "Настройки клавиш", x + 199, y + 192, 0xFFFFFFFF);
         g.drawCenteredString(font, "ЛКМ — вкл/выкл   ПКМ — настройки   колесо — листать", x + W / 2, y + H - 14, 0xFF8888A0);
     }
 
@@ -109,6 +111,10 @@ public class MenuScreen extends Screen {
         }
         if (mx >= x + 86 && mx < x + 312 && my >= y + 168 && my < y + 186) {
             minecraft.setScreen(new HudEditScreen(this));
+            return true;
+        }
+        if (mx >= x + 86 && mx < x + 312 && my >= y + 188 && my < y + 204) {
+            minecraft.setScreen(new ModKeybindsScreen(this));
             return true;
         }
         return super.mouseClicked(mx, my, button);
