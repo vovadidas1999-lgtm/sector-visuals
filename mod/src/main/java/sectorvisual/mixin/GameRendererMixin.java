@@ -14,7 +14,7 @@ import sectorvisual.SectorVisual;
 public class GameRendererMixin {
     @Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
     private void sectorvisual$zoom(Camera camera, float partial, boolean useSetting, CallbackInfoReturnable<Float> cir) {
-        if (useSetting && Config.on("zoom") && SectorVisual.zoomKey.isDown()) {
+        if (Config.on("zoom") && SectorVisual.zoomKey.isDown()) {
             cir.setReturnValue(cir.getReturnValueF() / Float.parseFloat(Config.get(Features.ZOOM)));
         }
     }

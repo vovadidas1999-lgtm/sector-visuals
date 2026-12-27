@@ -31,7 +31,7 @@ public class Features {
             new String[]{"cross", "dot", "square"}, new String[]{"Крест", "Точка", "Квадрат"});
     public static final Option CROSS_SIZE = new Option("cross.size", "Размер",
             new String[]{"5", "8", "3"}, new String[]{"Средний", "Большой", "Малый"});
-    public static final Option ZOOM = new Option("zoom.power", "Приближение (клавиша C)",
+    public static final Option ZOOM = new Option("zoom.power", "Приближение (клавиша R)",
             new String[]{"3", "5", "8", "2"}, new String[]{"x3", "x5", "x8", "x2"});
     public static final Option DRONE_SOUND = new Option("drone.volume", "Громкость взрыва",
             new String[]{"1.0", "0.5", "0.2"}, new String[]{"Громко", "Средне", "Тихо"});
@@ -49,7 +49,7 @@ public class Features {
             new Feature("armor", "Броня", "HUD", "Надетые предметы", List.of()),
             new Feature("keys", "Клавиши", "HUD", "WASD, пробел, мышь", List.of(HUD_COLOR)),
             new Feature("crosshair", "Прицел", "Визуал", "Свой прицел", List.of(CROSS_SHAPE, CROSS_COLOR, CROSS_SIZE)),
-            new Feature("zoom", "Зум", "Визуал", "Удерживайте C", List.of(ZOOM)),
+            new Feature("zoom", "Зум", "Визуал", "Удерживайте R", List.of(ZOOM)),
             new Feature("fullbright", "Полная яркость", "Визуал", "Видно в темноте", List.of()),
             new Feature("target", "Панель цели", "HUD", "Ник, здоровье, предмет, зелье", List.of()),
             new Feature("autorun", "Автобег", "Визуал", "Бег без клавиши спринта", List.of()),

@@ -34,7 +34,7 @@ public class SectorVisual implements ClientModInitializer {
         Config.load();
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> client.execute(CustomCape::reload));
         menuKey = key("menu", GLFW.GLFW_KEY_RIGHT_SHIFT);
-        zoomKey = key("zoom", GLFW.GLFW_KEY_C);
+        zoomKey = key("zoom", GLFW.GLFW_KEY_R);
         emoteKey = key("emote", GLFW.GLFW_KEY_N);
         cosmeticsKey = key("cosmetics", GLFW.GLFW_KEY_B);
         wheelKey = key("wheel", GLFW.GLFW_KEY_V);
@@ -57,6 +57,7 @@ public class SectorVisual implements ClientModInitializer {
             State.others.clear();
             State.emotes.clear();
             Drones.clear();
+            KillWatcher.clear();
             Social.clear();
             addedVision = false;
         });
@@ -142,6 +143,7 @@ public class SectorVisual implements ClientModInitializer {
             };
             if (particle != null) mc.level.addParticle(particle, p.getX(), p.getY() + 0.1, p.getZ(), 0, 0.01, 0);
         }
+        KillWatcher.tick();
         Drones.tick();
     }
 
