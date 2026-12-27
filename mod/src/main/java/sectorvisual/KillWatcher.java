@@ -1,7 +1,9 @@
 package sectorvisual;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import java.util.UUID;
 
@@ -23,7 +25,7 @@ public final class KillWatcher {
 
         if (mc.options.keyAttack.isDown() && mc.crosshairPickEntity instanceof Player target
                 && target != mc.player && mc.player.distanceToSqr(target) <= 36
-                && mc.player.hasLineOfSight(target)) {
+                && hasClearLine(mc, target)) {
             targetId = target.getUUID();
             targetPosition = target.position();
             ticksLeft = TIMEOUT_TICKS;
@@ -46,5 +48,10 @@ public final class KillWatcher {
         targetId = null;
         targetPosition = null;
         ticksLeft = 0;
+    }
+
+    private static boolean hasClearLine(Minecraft mc, Player target) {
+        return mc.level.clip(new ClipContext(mc.player.getEyePosition(), target.getEyePosition(),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player)).getType() == HitResult.Type.MISS;
     }
 }
