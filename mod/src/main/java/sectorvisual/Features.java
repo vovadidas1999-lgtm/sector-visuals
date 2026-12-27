@@ -20,8 +20,13 @@ public class Features {
             new String[]{"none", "sector", "flame", "ocean", "night", "cat", "gg", "sleep", "custom"},
             new String[]{"Нет", "Сектор", "Пламя", "Океан", "Ночь", "Мем: кот", "Мем: GG", "Мем: сон", "Своя картинка"});
     public static final Option EMOTE = new Option("emote", "Эмоция",
-            new String[]{"wave", "dance", "salute", "clap"},
-            new String[]{"Привет", "Танец", "Честь", "Хлопки"});
+            new String[]{"wave", "dance", "salute", "clap", "overclap", "sixseven", "floss", "dab",
+                    "robot", "bodywave", "bow", "jump", "spin", "victory", "cry", "laugh", "heart",
+                    "shrug", "flex", "moonwalk", "breakdance", "cheer", "think", "celebrate"},
+            new String[]{"Привет", "Танец", "Честь", "Хлопки", "Хлопки над головой", "Six Seven", "Флосс",
+                    "Даб", "Робот", "Волна", "Поклон", "Прыжки", "Вращение", "Победный крик", "Плач",
+                    "Смех", "Сердце", "Пожать плечами", "Показать мышцы", "Лунная походка", "Брейк-данс",
+                    "Ликование", "Раздумье", "Празднование"});
     public static final Option TRAIL = new Option("trail.type", "Частицы",
             new String[]{"flame", "heart", "snow", "soul"},
             new String[]{"Огонь", "Сердца", "Снег", "Души"});
