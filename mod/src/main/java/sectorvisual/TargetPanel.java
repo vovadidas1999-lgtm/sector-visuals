@@ -43,6 +43,7 @@ public class TargetPanel {
     }
 
     private static void drawClassic(GuiGraphics g, AbstractClientPlayer p, int x, int y, float health) {
+        Minecraft mc = Minecraft.getInstance();
         g.fill(x, y, x + 130, y + 36, 0x90101018);
         ring(g, x + 18, y + 18, health, 0xFFE04050, 0xFF707070);
         ItemStack held = p.getMainHandItem();

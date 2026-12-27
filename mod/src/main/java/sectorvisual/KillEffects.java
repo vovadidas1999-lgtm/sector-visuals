@@ -84,7 +84,7 @@ public final class KillEffects {
                     RANDOM.nextGaussian() * 0.25);
         }
         if (effect.equals("firework")) {
-            mc.level.playLocalSound(p.x, p.y, p.z, SoundEvents.FIREWORK_ROCKET_LARGE_BLAST.value(),
+            mc.level.playLocalSound(p.x, p.y, p.z, SoundEvents.FIREWORK_ROCKET_LARGE_BLAST,
                     SoundSource.PLAYERS, 1.2f, 1f, false);
         }
     }
@@ -104,7 +104,7 @@ public final class KillEffects {
 
     private static void playKillSound(Vec3 position) {
         float volume = Float.parseFloat(Config.get("kill.sound.volume", "1.0"));
-        playCustomOrBuiltIn("kill", position, SoundEvents.EXPERIENCE_ORB_PICKUP.value(), volume, 1.15f);
+        playCustomOrBuiltIn("kill", position, SoundEvents.EXPERIENCE_ORB_PICKUP, volume, 1.15f);
     }
 
     private static void playHitSound() {

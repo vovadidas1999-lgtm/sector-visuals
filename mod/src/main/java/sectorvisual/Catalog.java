@@ -121,7 +121,7 @@ public final class Catalog {
                     case 3 -> star(x, y) ? item.secondary() : item.primary();
                     default -> heart(x, y) ? item.secondary() : item.primary();
                 };
-                image.setPixelRGBA(x, y, rgb | 0xff000000);
+                image.setPixel(x, y, rgb | 0xff000000);
             }
         }
         Minecraft.getInstance().getTextureManager().register(textureId(item), new DynamicTexture(image));
