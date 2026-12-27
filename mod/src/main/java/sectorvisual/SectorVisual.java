@@ -97,7 +97,7 @@ public class SectorVisual implements ClientModInitializer {
         boolean cosmeticsPressed = cosmeticsDown && !cosmeticsKeyWasDown;
         cosmeticsKeyWasDown = cosmeticsDown;
         while (cosmeticsKey.consumeClick()) { }
-        boolean emoteConflictsWithMenu = cosmeticsKey.getKey().equals(emoteKey.getKey());
+        boolean emoteConflictsWithMenu = cosmeticsDown && emoteKey.isDown();
         if (emoteConflictsWithMenu) {
             while (emoteKey.consumeClick()) { }
         } else {
