@@ -26,6 +26,7 @@ public class SectorVisual implements ClientModInitializer {
     public static boolean dirty = true;
     public static KeyMapping menuKey, zoomKey, emoteKey, cosmeticsKey, wheelKey, pairKey, markKey, markMenuKey, friendsKey;
     private static boolean addedVision = false;
+    private static boolean cosmeticsKeyWasDown;
     private static int askProfile = 0;
     private static CameraType cameraBefore = null;
 
@@ -92,7 +93,16 @@ public class SectorVisual implements ClientModInitializer {
     private void tick(Minecraft mc) {
         KillEffects.tick(mc);
         while (menuKey.consumeClick()) if (mc.screen == null) mc.setScreen(new MenuScreen());
-        while (emoteKey.consumeClick()) playEmote();
+        boolean cosmeticsDown = cosmeticsKey.isDown();
+        boolean cosmeticsPressed = cosmeticsDown && !cosmeticsKeyWasDown;
+        cosmeticsKeyWasDown = cosmeticsDown;
+        while (cosmeticsKey.consumeClick()) { }
+        boolean emoteConflictsWithMenu = cosmeticsKey.getKey().equals(emoteKey.getKey());
+        if (emoteConflictsWithMenu) {
+            while (emoteKey.consumeClick()) { }
+        } else {
+            while (emoteKey.consumeClick()) playEmote();
+        }
         while (friendsKey.consumeClick()) if (mc.screen == null && mc.player != null) mc.setScreen(new FriendsScreen(null));
         if (Config.get("markmenu.mode", "press").equals("hold")) {
             while (markMenuKey.consumeClick()) { }
@@ -106,7 +116,7 @@ public class SectorVisual implements ClientModInitializer {
         while (markKey.consumeClick()) if (mc.screen == null && mc.player != null) Social.placeMark(Config.get("mark.kind", "here"));
         if (askProfile > 0 && --askProfile == 0) Social.askProfile();
         Social.expire();
-        while (cosmeticsKey.consumeClick()) {
+        if (cosmeticsPressed) {
             if (mc.screen instanceof BigMenuScreen) mc.setScreen(null);
             else if (mc.screen == null && mc.player != null) mc.setScreen(new BigMenuScreen());
         }

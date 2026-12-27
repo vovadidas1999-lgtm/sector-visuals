@@ -2,6 +2,7 @@ package sectorvisual.mixin;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.PlayerRenderState;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,6 +23,7 @@ public class PlayerModelMixin {
         if (emote == null) return;
         PlayerModel m = (PlayerModel) (Object) this;
         float t = (System.currentTimeMillis() - emote.start()) / 1000f;
+        float[] basePose = capturePose(m);
         float s = (float) Math.sin(t * 8);
         float c = (float) Math.cos(t * 6);
         float slow = (float) Math.sin(t * 3);
@@ -227,5 +229,50 @@ public class PlayerModelMixin {
             }
             default -> { }
         }
+        float duration = State.EMOTE_MS / 1000f;
+        float fadeIn = clamp(t / 0.25f);
+        float fadeOut = clamp((duration - t) / 0.35f);
+        float blend = smoothstep(Math.min(fadeIn, fadeOut));
+        blendPose(m, basePose, blend);
+    }
+
+    private static float[] capturePose(PlayerModel m) {
+        return new float[]{
+                m.head.xRot, m.head.yRot, m.head.zRot,
+                m.body.xRot, m.body.yRot, m.body.zRot,
+                m.rightArm.xRot, m.rightArm.yRot, m.rightArm.zRot,
+                m.leftArm.xRot, m.leftArm.yRot, m.leftArm.zRot,
+                m.rightLeg.xRot, m.rightLeg.yRot, m.rightLeg.zRot,
+                m.leftLeg.xRot, m.leftLeg.yRot, m.leftLeg.zRot
+        };
+    }
+
+    private static void blendPose(PlayerModel m, float[] base, float weight) {
+        int i = 0;
+        i = blendPart(m.head, base, i, weight);
+        i = blendPart(m.body, base, i, weight);
+        i = blendPart(m.rightArm, base, i, weight);
+        i = blendPart(m.leftArm, base, i, weight);
+        i = blendPart(m.rightLeg, base, i, weight);
+        blendPart(m.leftLeg, base, i, weight);
+    }
+
+    private static int blendPart(ModelPart part, float[] base, int index, float weight) {
+        part.xRot = lerp(base[index], part.xRot, weight);
+        part.yRot = lerp(base[index + 1], part.yRot, weight);
+        part.zRot = lerp(base[index + 2], part.zRot, weight);
+        return index + 3;
+    }
+
+    private static float lerp(float from, float to, float amount) {
+        return from + (to - from) * amount;
+    }
+
+    private static float clamp(float value) {
+        return Math.max(0, Math.min(1, value));
+    }
+
+    private static float smoothstep(float value) {
+        return value * value * (3 - 2 * value);
     }
 }
