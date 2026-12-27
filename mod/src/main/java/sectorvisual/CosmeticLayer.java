@@ -26,7 +26,9 @@ public class CosmeticLayer extends RenderLayer<PlayerRenderState, PlayerModel> {
         if (!look.pack().equals("none")) {
             pose.pushPose();
             getParentModel().body.translateAndRotate(pose);
-            VertexConsumer out = Quads.buffer(buffers, "pack_" + look.pack());
+            Catalog.Item catalogItem = Catalog.find(look.pack());
+            VertexConsumer out = catalogItem == null ? Quads.buffer(buffers, "pack_" + look.pack())
+                    : Catalog.buffer(buffers, catalogItem);
             box(pose, out, light, -0.23f, 0.05f, 0.14f, 0.23f, 0.66f, 0.40f);
             pose.popPose();
         }
@@ -37,8 +39,10 @@ public class CosmeticLayer extends RenderLayer<PlayerRenderState, PlayerModel> {
             pose.translate(0, 0, 0.2f);
             float speed = (float) Math.min(1.0, entity.getDeltaMovement().horizontalDistance() * 4);
             pose.mulPose(Axis.XP.rotationDegrees(6 + speed * 45));
+            Catalog.Item catalogItem = Catalog.find(look.cape());
             VertexConsumer out = look.cape().equals("custom") ? CustomCape.buffer(buffers)
-                    : Quads.buffer(buffers, "cape_" + look.cape());
+                    : catalogItem == null ? Quads.buffer(buffers, "cape_" + look.cape())
+                    : Catalog.buffer(buffers, catalogItem);
             Quads.quad(pose, out, light, new float[]{
                     -0.31f, 0, 0, 0.31f, 0, 0, 0.31f, 1.0f, 0, -0.31f, 1.0f, 0});
             pose.popPose();
@@ -52,7 +56,9 @@ public class CosmeticLayer extends RenderLayer<PlayerRenderState, PlayerModel> {
             for (int side = -1; side <= 1; side += 2) {
                 pose.pushPose();
                 pose.mulPose(Axis.YP.rotationDegrees(-side * flap));
-                VertexConsumer out = Quads.buffer(buffers, "wings_" + look.wings());
+                Catalog.Item catalogItem = Catalog.find(look.wings());
+                VertexConsumer out = catalogItem == null ? Quads.buffer(buffers, "wings_" + look.wings())
+                        : Catalog.buffer(buffers, catalogItem);
                 Quads.quad(pose, out, light, new float[]{
                         0, -0.9f, 0, side * 1.8f, -0.9f, 0, side * 1.8f, 0.95f, 0, 0, 0.95f, 0});
                 pose.popPose();

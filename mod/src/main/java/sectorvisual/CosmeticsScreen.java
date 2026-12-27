@@ -25,6 +25,7 @@ public class CosmeticsScreen extends Screen {
         int y = height / 2 - 70;
         for (Option o : new Option[]{Features.WINGS, Features.CAPE, Features.BACKPACK, Features.EMOTE}) {
             addRenderableWidget(Button.builder(label(o), b -> {
+                if (o != Features.EMOTE) Catalog.clearApparelSelection();
                 o.next(hasShiftDown() ? -1 : 1);
                 exclusive(o);
                 rebuildWidgets();

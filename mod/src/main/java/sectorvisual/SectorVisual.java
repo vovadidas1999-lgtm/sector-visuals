@@ -97,7 +97,10 @@ public class SectorVisual implements ClientModInitializer {
         while (markKey.consumeClick()) if (mc.screen == null && mc.player != null) Social.placeMark(Config.get("mark.kind", "here"));
         if (askProfile > 0 && --askProfile == 0) Social.askProfile();
         Social.expire();
-        while (cosmeticsKey.consumeClick()) if (mc.screen == null && mc.player != null) mc.setScreen(new CosmeticsScreen(null));
+        while (cosmeticsKey.consumeClick()) {
+            if (mc.screen instanceof BigMenuScreen) mc.setScreen(null);
+            else if (mc.screen == null && mc.player != null) mc.setScreen(new BigMenuScreen());
+        }
         if (mc.player == null || mc.level == null) return;
         while (wheelKey.consumeClick()) if (mc.screen == null && Config.on("swap")) mc.setScreen(new WheelScreen());
         while (pairKey.consumeClick()) if (mc.screen == null && Config.on("swap")) Swap.pair();

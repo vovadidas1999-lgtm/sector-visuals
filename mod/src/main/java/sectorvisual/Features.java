@@ -40,7 +40,7 @@ public class Features {
             new String[]{"3", "4", "5"}, new String[]{"3", "4", "5"});
 
     public static final List<Feature> ALL = List.of(
-            new Feature("cosmetics", "Косметика", "Косметика", "B: крылья, плащи, рюкзаки", List.of()),
+            new Feature("cosmetics", "Косметика", "Косметика", "B: большой каталог", List.of()),
             new Feature("drone", "Шахед", "Эффекты", "Прилетает в убитого вами игрока", List.of(DRONE_SOUND)),
             new Feature("trail", "Следы", "Эффекты", "Частицы за игроком", List.of(TRAIL)),
             new Feature("fps", "FPS", "HUD", "Кадры в секунду", List.of(HUD_COLOR)),

@@ -15,6 +15,19 @@ public class State {
 
     public static Look own() {
         boolean c = Config.on("cosmetics");
+        String catalogPack = Catalog.find(Config.get("catalog.pack", "")) == null
+                ? "" : Config.get("catalog.pack", "");
+        String catalogWings = Catalog.find(Config.get("catalog.wings", "")) == null
+                ? "" : Config.get("catalog.wings", "");
+        String catalogCape = Catalog.find(Config.get("catalog.cape", "")) == null
+                ? "" : Config.get("catalog.cape", "");
+        if (c && (!catalogPack.isEmpty() || !catalogWings.isEmpty() || !catalogCape.isEmpty())) {
+            String pack = catalogPack.isEmpty() ? "none" : catalogPack;
+            String wings = catalogPack.isEmpty() && !catalogWings.isEmpty() ? catalogWings : "none";
+            String cape = catalogPack.isEmpty() && catalogWings.isEmpty() && !catalogCape.isEmpty()
+                    ? catalogCape : "none";
+            return new Look(wings, pack, cape, Config.on("trail") ? Config.get(Features.TRAIL) : "none");
+        }
         String pack = c ? Config.get(Features.BACKPACK) : "none";
         String wings = c && pack.equals("none") ? Config.get(Features.WINGS) : "none";
         String cape = c && pack.equals("none") && wings.equals("none") ? Config.get(Features.CAPE) : "none";
