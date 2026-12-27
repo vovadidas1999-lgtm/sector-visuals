@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "sectorvisual",
+  "version": "1.0.0",
+  "name": "Sector Visual",
+  "description": "Визуальный мод: косметика, эмоции, HUD и эффект шахеда",
+  "environment": "client",
+  "entrypoints": { "client": ["sectorvisual.SectorVisual"] },
+  "mixins": ["sectorvisual.mixins.json"],
+  "depends": { "minecraft": "1.21.4", "fabricloader": ">=0.16.0", "fabric-api": "*", "java": ">=21" }
+}

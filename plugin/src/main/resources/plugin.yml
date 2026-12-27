@@ -1,0 +1,5 @@
+name: SectorVisual
+version: '1.0.0'
+main: sectorvisual.plugin.SectorVisualPlugin
+api-version: '1.21'
+description: Передаёт косметику, эмоции и шахед между игроками с модом

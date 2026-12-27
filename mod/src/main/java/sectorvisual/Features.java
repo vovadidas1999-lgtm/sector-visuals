@@ -1,0 +1,51 @@
+package sectorvisual;
+
+import java.util.List;
+
+public class Features {
+    public record Feature(String id, String name, String tab, String info, List<Option> options) {}
+
+    public static final String[] TABS = {"Все", "Косметика", "Эффекты", "HUD", "Визуал"};
+
+    private static final String[] COLOR_IDS = {"ffffff", "55ff88", "55ccff", "ff5577", "ffdd55"};
+    private static final String[] COLOR_NAMES = {"Белый", "Зелёный", "Голубой", "Розовый", "Жёлтый"};
+
+    public static final Option WINGS = new Option("wings", "Крылья",
+            new String[]{"none", "angel", "demon", "fairy", "tech"},
+            new String[]{"Нет", "Ангел", "Демон", "Фея", "Техно"});
+    public static final Option MASK = new Option("mask", "Маска",
+            new String[]{"none", "fox", "skull", "cyber", "clown"},
+            new String[]{"Нет", "Лиса", "Череп", "Кибер", "Клоун"});
+    public static final Option CAPE = new Option("cape", "Плащ",
+            new String[]{"none", "sector", "flame", "ocean", "night"},
+            new String[]{"Нет", "Сектор", "Пламя", "Океан", "Ночь"});
+    public static final Option EMOTE = new Option("emote", "Эмоция",
+            new String[]{"wave", "dance", "salute", "clap"},
+            new String[]{"Привет", "Танец", "Честь", "Хлопки"});
+    public static final Option TRAIL = new Option("trail.type", "Частицы",
+            new String[]{"flame", "heart", "snow", "soul"},
+            new String[]{"Огонь", "Сердца", "Снег", "Души"});
+    public static final Option HUD_COLOR = new Option("hud.color", "Цвет текста HUD", COLOR_IDS, COLOR_NAMES);
+    public static final Option CROSS_COLOR = new Option("cross.color", "Цвет прицела", COLOR_IDS, COLOR_NAMES);
+    public static final Option CROSS_SHAPE = new Option("cross.shape", "Форма",
+            new String[]{"cross", "dot", "square"}, new String[]{"Крест", "Точка", "Квадрат"});
+    public static final Option CROSS_SIZE = new Option("cross.size", "Размер",
+            new String[]{"5", "8", "3"}, new String[]{"Средний", "Большой", "Малый"});
+    public static final Option ZOOM = new Option("zoom.power", "Приближение (клавиша C)",
+            new String[]{"3", "5", "8", "2"}, new String[]{"x3", "x5", "x8", "x2"});
+    public static final Option DRONE_SOUND = new Option("drone.volume", "Громкость взрыва",
+            new String[]{"1.0", "0.5", "0.2"}, new String[]{"Громко", "Средне", "Тихо"});
+
+    public static final List<Feature> ALL = List.of(
+            new Feature("cosmetics", "Косметика", "Косметика", "ПКМ: крылья, маски, плащи, эмоции", List.of()),
+            new Feature("drone", "Шахед", "Эффекты", "Прилетает в убитого вами игрока", List.of(DRONE_SOUND)),
+            new Feature("trail", "Следы", "Эффекты", "Частицы за игроком", List.of(TRAIL)),
+            new Feature("fps", "FPS", "HUD", "Кадры в секунду", List.of(HUD_COLOR)),
+            new Feature("ping", "Пинг", "HUD", "Задержка до сервера", List.of(HUD_COLOR)),
+            new Feature("coords", "Координаты", "HUD", "X, Y, Z", List.of(HUD_COLOR)),
+            new Feature("armor", "Броня", "HUD", "Надетые предметы", List.of()),
+            new Feature("keys", "Клавиши", "HUD", "WASD, пробел, мышь", List.of(HUD_COLOR)),
+            new Feature("crosshair", "Прицел", "Визуал", "Свой прицел", List.of(CROSS_SHAPE, CROSS_COLOR, CROSS_SIZE)),
+            new Feature("zoom", "Зум", "Визуал", "Удерживайте C", List.of(ZOOM)),
+            new Feature("fullbright", "Полная яркость", "Визуал", "Видно в темноте", List.of()));
+}
