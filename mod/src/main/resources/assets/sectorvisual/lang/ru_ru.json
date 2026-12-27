@@ -1,1 +1,12 @@
-{ "key.sectorvisual.menu": "Меню Sector Visual", "key.sectorvisual.zoom": "Зум", "key.sectorvisual.emote": "Повторить эмоцию", "category.sectorvisual": "Sector Visual" }
+{
+  "key.sectorvisual.menu": "Меню Sector Visual",
+  "key.sectorvisual.zoom": "Зум",
+  "key.sectorvisual.emote": "Повторить эмоцию",
+  "category.sectorvisual": "Sector Visual",
+  "key.sectorvisual.cosmetics": "Меню косметики",
+  "key.sectorvisual.wheel": "Круг свапа",
+  "key.sectorvisual.pair": "Свап пары 1 и 2",
+  "key.sectorvisual.mark": "Поставить метку",
+  "key.sectorvisual.markmenu": "Меню меток",
+  "key.sectorvisual.friends": "Друзья и профиль"
+}

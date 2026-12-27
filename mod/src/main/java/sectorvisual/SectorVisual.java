@@ -24,33 +24,50 @@ import java.util.UUID;
 
 public class SectorVisual implements ClientModInitializer {
     public static boolean dirty = true;
-    public static KeyMapping menuKey, zoomKey, emoteKey;
+    public static KeyMapping menuKey, zoomKey, emoteKey, cosmeticsKey, wheelKey, pairKey, markKey, markMenuKey, friendsKey;
     private static boolean addedVision = false;
+    private static int askProfile = 0;
     private static CameraType cameraBefore = null;
 
     @Override
     public void onInitializeClient() {
         Config.load();
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> client.execute(CustomCape::reload));
         menuKey = key("menu", GLFW.GLFW_KEY_RIGHT_SHIFT);
         zoomKey = key("zoom", GLFW.GLFW_KEY_C);
-        emoteKey = key("emote", GLFW.GLFW_KEY_B);
+        emoteKey = key("emote", GLFW.GLFW_KEY_N);
+        cosmeticsKey = key("cosmetics", GLFW.GLFW_KEY_B);
+        wheelKey = key("wheel", GLFW.GLFW_KEY_V);
+        pairKey = key("pair", GLFW.GLFW_KEY_G);
+        markKey = key("mark", GLFW.GLFW_KEY_X);
+        markMenuKey = key("markmenu", GLFW.GLFW_KEY_Z);
+        friendsKey = key("friends", GLFW.GLFW_KEY_J);
 
         PayloadTypeRegistry.playC2S().register(Msg.TYPE, Msg.CODEC);
         PayloadTypeRegistry.playS2C().register(Msg.TYPE, Msg.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(Msg.TYPE, (msg, context) ->
                 context.client().execute(() -> receive(msg.data())));
 
-        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> dirty = true);
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+            dirty = true;
+            Social.clear();
+            askProfile = 40;
+        });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             State.others.clear();
             State.emotes.clear();
             Drones.clear();
+            Social.clear();
             addedVision = false;
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         HudRenderCallback.EVENT.register((g, delta) -> Hud.render(g));
         WorldRenderEvents.AFTER_ENTITIES.register(Drones::render);
+        WorldRenderEvents.LAST.register(ctx -> {
+            Hud.projection = new org.joml.Matrix4f(ctx.projectionMatrix());
+            Hud.view = new org.joml.Matrix4f().rotation(ctx.camera().rotation().conjugate(new org.joml.Quaternionf()));
+        });
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (renderer instanceof PlayerRenderer player) helper.register(new CosmeticLayer(player));
         });
@@ -74,11 +91,25 @@ public class SectorVisual implements ClientModInitializer {
     private void tick(Minecraft mc) {
         while (menuKey.consumeClick()) if (mc.screen == null) mc.setScreen(new MenuScreen());
         while (emoteKey.consumeClick()) playEmote();
+        while (friendsKey.consumeClick()) if (mc.screen == null && mc.player != null) mc.setScreen(new FriendsScreen(null));
+        while (markMenuKey.consumeClick()) if (mc.screen == null && mc.player != null) mc.setScreen(new MarkScreen(null));
+        while (markKey.consumeClick()) if (mc.screen == null && mc.player != null) Social.placeMark(Config.get("mark.kind", "here"));
+        if (askProfile > 0 && --askProfile == 0) Social.askProfile();
+        Social.expire();
+        while (cosmeticsKey.consumeClick()) if (mc.screen == null && mc.player != null) mc.setScreen(new CosmeticsScreen(null));
         if (mc.player == null || mc.level == null) return;
+        while (wheelKey.consumeClick()) if (mc.screen == null && Config.on("swap")) mc.setScreen(new WheelScreen());
+        while (pairKey.consumeClick()) if (mc.screen == null && Config.on("swap")) Swap.pair();
+
+        if (Config.on("autorun") && mc.options.keyUp.isDown() && !mc.player.isShiftKeyDown()
+                && !mc.player.isUsingItem() && !mc.player.horizontalCollision
+                && (mc.player.getFoodData().getFoodLevel() > 6 || mc.player.getAbilities().mayfly)) {
+            mc.player.setSprinting(true);
+        }
 
         if (dirty && ClientPlayNetworking.canSend(Msg.TYPE)) {
             State.Look l = State.own();
-            ClientPlayNetworking.send(new Msg("C|" + l.wings() + "|" + l.mask() + "|" + l.cape() + "|"
+            ClientPlayNetworking.send(new Msg("C|" + l.wings() + "|" + l.pack() + "|" + l.cape() + "|"
                     + l.trail() + "|" + (Config.on("drone") ? "1" : "0")));
             dirty = false;
         }
@@ -124,6 +155,7 @@ public class SectorVisual implements ClientModInitializer {
                     State.others.remove(UUID.fromString(a[1]));
                     State.emotes.remove(UUID.fromString(a[1]));
                 }
+                case "P", "L", "R", "S", "M" -> Social.receive(a);
                 case "D" -> Drones.spawn(Double.parseDouble(a[1]), Double.parseDouble(a[2]), Double.parseDouble(a[3]));
                 default -> { }
             }

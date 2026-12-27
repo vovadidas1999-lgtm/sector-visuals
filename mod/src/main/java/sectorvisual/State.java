@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public class State {
-    public record Look(String wings, String mask, String cape, String trail) {}
+    public record Look(String wings, String pack, String cape, String trail) {}
     public record Emote(String id, long start) {}
 
     public static final Map<UUID, Look> others = new HashMap<>();
@@ -15,9 +15,10 @@ public class State {
 
     public static Look own() {
         boolean c = Config.on("cosmetics");
-        return new Look(c ? Config.get(Features.WINGS) : "none",
-                c ? Config.get(Features.MASK) : "none",
-                c ? Config.get(Features.CAPE) : "none",
+        String pack = c ? Config.get(Features.BACKPACK) : "none";
+        String wings = c && pack.equals("none") ? Config.get(Features.WINGS) : "none";
+        String cape = c && pack.equals("none") && wings.equals("none") ? Config.get(Features.CAPE) : "none";
+        return new Look(wings, pack, cape,
                 Config.on("trail") ? Config.get(Features.TRAIL) : "none");
     }
 

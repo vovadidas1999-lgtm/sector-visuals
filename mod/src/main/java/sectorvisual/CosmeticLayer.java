@@ -23,22 +23,22 @@ public class CosmeticLayer extends RenderLayer<PlayerRenderState, PlayerModel> {
         State.Look look = State.look(entity.getUUID());
         if (look == null) return;
 
-        if (!look.mask().equals("none")) {
+        if (!look.pack().equals("none")) {
             pose.pushPose();
-            getParentModel().head.translateAndRotate(pose);
-            VertexConsumer out = Quads.buffer(buffers, "mask_" + look.mask());
-            Quads.quad(pose, out, light, new float[]{
-                    -0.27f, -0.52f, -0.29f, 0.27f, -0.52f, -0.29f, 0.27f, 0.02f, -0.29f, -0.27f, 0.02f, -0.29f});
+            getParentModel().body.translateAndRotate(pose);
+            VertexConsumer out = Quads.buffer(buffers, "pack_" + look.pack());
+            box(pose, out, light, -0.23f, 0.05f, 0.14f, 0.23f, 0.66f, 0.40f);
             pose.popPose();
         }
 
-        if (!look.cape().equals("none")) {
+        if (!look.cape().equals("none") && (!look.cape().equals("custom") || CustomCape.ready())) {
             pose.pushPose();
             getParentModel().body.translateAndRotate(pose);
             pose.translate(0, 0, 0.2f);
             float speed = (float) Math.min(1.0, entity.getDeltaMovement().horizontalDistance() * 4);
             pose.mulPose(Axis.XP.rotationDegrees(6 + speed * 45));
-            VertexConsumer out = Quads.buffer(buffers, "cape_" + look.cape());
+            VertexConsumer out = look.cape().equals("custom") ? CustomCape.buffer(buffers)
+                    : Quads.buffer(buffers, "cape_" + look.cape());
             Quads.quad(pose, out, light, new float[]{
                     -0.31f, 0, 0, 0.31f, 0, 0, 0.31f, 1.0f, 0, -0.31f, 1.0f, 0});
             pose.popPose();
@@ -54,10 +54,19 @@ public class CosmeticLayer extends RenderLayer<PlayerRenderState, PlayerModel> {
                 pose.mulPose(Axis.YP.rotationDegrees(-side * flap));
                 VertexConsumer out = Quads.buffer(buffers, "wings_" + look.wings());
                 Quads.quad(pose, out, light, new float[]{
-                        0, -0.5f, 0, side * 1.1f, -0.5f, 0, side * 1.1f, 0.6f, 0, 0, 0.6f, 0});
+                        0, -0.9f, 0, side * 1.8f, -0.9f, 0, side * 1.8f, 0.95f, 0, 0, 0.95f, 0});
                 pose.popPose();
             }
             pose.popPose();
         }
+    }
+
+    private static void box(PoseStack pose, VertexConsumer out, int light,
+                            float x1, float y1, float z1, float x2, float y2, float z2) {
+        Quads.quad(pose, out, light, new float[]{x2, y1, z2, x1, y1, z2, x1, y2, z2, x2, y2, z2}); // зад
+        Quads.quad(pose, out, light, new float[]{x1, y1, z2, x1, y1, z1, x1, y2, z1, x1, y2, z2}); // бок
+        Quads.quad(pose, out, light, new float[]{x2, y1, z1, x2, y1, z2, x2, y2, z2, x2, y2, z1}); // бок
+        Quads.quad(pose, out, light, new float[]{x1, y1, z1, x2, y1, z1, x2, y1, z2, x1, y1, z2}); // верх
+        Quads.quad(pose, out, light, new float[]{x1, y2, z2, x2, y2, z2, x2, y2, z1, x1, y2, z1}); // низ
     }
 }

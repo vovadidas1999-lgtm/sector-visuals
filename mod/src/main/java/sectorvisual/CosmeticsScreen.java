@@ -21,20 +21,39 @@ public class CosmeticsScreen extends Screen {
     @Override
     protected void init() {
         if (!Config.on("cosmetics")) Config.toggle("cosmetics");
+        CustomCape.reload();
         int y = height / 2 - 70;
-        for (Option o : new Option[]{Features.WINGS, Features.MASK, Features.CAPE, Features.EMOTE}) {
+        for (Option o : new Option[]{Features.WINGS, Features.CAPE, Features.BACKPACK, Features.EMOTE}) {
             addRenderableWidget(Button.builder(label(o), b -> {
                 o.next(hasShiftDown() ? -1 : 1);
-                b.setMessage(label(o));
+                exclusive(o);
+                rebuildWidgets();
             }).bounds(width / 2 - 150, y, 160, 20).build());
             y += 24;
         }
-        addRenderableWidget(Button.builder(Component.literal("Показать эмоцию (B)"), b -> {
+        addRenderableWidget(Button.builder(Component.literal("Показать эмоцию (N)"), b -> {
             minecraft.setScreen(null);
             SectorVisual.playEmote();
         }).bounds(width / 2 - 150, y, 160, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Назад"), b -> onClose())
                 .bounds(width / 2 - 150, y + 28, 160, 20).build());
+    }
+
+    /** Крылья, плащ и рюкзак нельзя надеть вместе. */
+    private static void exclusive(Option chosen) {
+        if (chosen == Features.EMOTE || Config.get(chosen).equals("none")) return;
+        for (Option o : new Option[]{Features.WINGS, Features.CAPE, Features.BACKPACK}) {
+            if (o != chosen) Config.set(o.key(), "none");
+        }
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (SectorVisual.cosmeticsKey.matches(keyCode, scanCode)) {
+            onClose();
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     private static Component label(Option o) { return Component.literal(o.title() + ": " + o.currentName()); }

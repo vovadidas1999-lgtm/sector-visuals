@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sectorvisual",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "name": "Sector Visual",
   "description": "Визуальный мод: косметика, эмоции, HUD и эффект шахеда",
   "environment": "client",

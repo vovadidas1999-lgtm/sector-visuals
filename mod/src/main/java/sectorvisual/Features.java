@@ -13,12 +13,12 @@ public class Features {
     public static final Option WINGS = new Option("wings", "Крылья",
             new String[]{"none", "angel", "demon", "fairy", "tech"},
             new String[]{"Нет", "Ангел", "Демон", "Фея", "Техно"});
-    public static final Option MASK = new Option("mask", "Маска",
-            new String[]{"none", "fox", "skull", "cyber", "clown"},
-            new String[]{"Нет", "Лиса", "Череп", "Кибер", "Клоун"});
+    public static final Option BACKPACK = new Option("backpack", "Рюкзак",
+            new String[]{"none", "black", "brown", "red"},
+            new String[]{"Нет", "Чёрный", "Коричневый", "Красный"});
     public static final Option CAPE = new Option("cape", "Плащ",
-            new String[]{"none", "sector", "flame", "ocean", "night"},
-            new String[]{"Нет", "Сектор", "Пламя", "Океан", "Ночь"});
+            new String[]{"none", "sector", "flame", "ocean", "night", "cat", "gg", "sleep", "custom"},
+            new String[]{"Нет", "Сектор", "Пламя", "Океан", "Ночь", "Мем: кот", "Мем: GG", "Мем: сон", "Своя картинка"});
     public static final Option EMOTE = new Option("emote", "Эмоция",
             new String[]{"wave", "dance", "salute", "clap"},
             new String[]{"Привет", "Танец", "Честь", "Хлопки"});
@@ -36,8 +36,11 @@ public class Features {
     public static final Option DRONE_SOUND = new Option("drone.volume", "Громкость взрыва",
             new String[]{"1.0", "0.5", "0.2"}, new String[]{"Громко", "Средне", "Тихо"});
 
+    public static final Option SWAP_SIZE = new Option("swap.size", "Секторов в круге",
+            new String[]{"3", "4", "5"}, new String[]{"3", "4", "5"});
+
     public static final List<Feature> ALL = List.of(
-            new Feature("cosmetics", "Косметика", "Косметика", "ПКМ: крылья, маски, плащи, эмоции", List.of()),
+            new Feature("cosmetics", "Косметика", "Косметика", "B: крылья, плащи, рюкзаки", List.of()),
             new Feature("drone", "Шахед", "Эффекты", "Прилетает в убитого вами игрока", List.of(DRONE_SOUND)),
             new Feature("trail", "Следы", "Эффекты", "Частицы за игроком", List.of(TRAIL)),
             new Feature("fps", "FPS", "HUD", "Кадры в секунду", List.of(HUD_COLOR)),
@@ -47,5 +50,8 @@ public class Features {
             new Feature("keys", "Клавиши", "HUD", "WASD, пробел, мышь", List.of(HUD_COLOR)),
             new Feature("crosshair", "Прицел", "Визуал", "Свой прицел", List.of(CROSS_SHAPE, CROSS_COLOR, CROSS_SIZE)),
             new Feature("zoom", "Зум", "Визуал", "Удерживайте C", List.of(ZOOM)),
-            new Feature("fullbright", "Полная яркость", "Визуал", "Видно в темноте", List.of()));
+            new Feature("fullbright", "Полная яркость", "Визуал", "Видно в темноте", List.of()),
+            new Feature("target", "Панель цели", "HUD", "Ник, здоровье, предмет, зелье", List.of()),
+            new Feature("autorun", "Автобег", "Визуал", "Бег без клавиши спринта", List.of()),
+            new Feature("swap", "Круг свапа", "Визуал", "V: круг, G: пара 1 и 2", List.of(SWAP_SIZE)));
 }
