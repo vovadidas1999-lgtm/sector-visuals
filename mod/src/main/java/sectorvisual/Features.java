@@ -40,6 +40,17 @@ public class Features {
             new String[]{"3", "5", "8", "2"}, new String[]{"x3", "x5", "x8", "x2"});
     public static final Option DRONE_SOUND = new Option("drone.volume", "Громкость взрыва",
             new String[]{"1.0", "0.5", "0.2"}, new String[]{"Громко", "Средне", "Тихо"});
+    public static final Option KILL_EFFECT = new Option("kill.effect", "Эффект убийства",
+            KillEffects.IDS, KillEffects.NAMES);
+    public static final Option TARGET_STYLE = new Option("target.style", "Стиль панели цели",
+            new String[]{"classic", "compact", "bar"},
+            new String[]{"Классический", "Компактный", "Полосы"});
+    public static final Option SOUND_VOLUME = new Option("kill.sound.volume", "Громкость звука убийства",
+            new String[]{"1.0", "0.5", "0.2"}, new String[]{"Громко", "Средне", "Тихо"});
+    public static final Option HIT_SOUND_VOLUME = new Option("hit.sound.volume", "Громкость звука удара",
+            new String[]{"1.0", "0.5", "0.2"}, new String[]{"Громко", "Средне", "Тихо"});
+    public static final Option DEATH_SOUND_VOLUME = new Option("death.sound.volume", "Громкость звука смерти",
+            new String[]{"1.0", "0.5", "0.2"}, new String[]{"Громко", "Средне", "Тихо"});
 
     public static final Option SWAP_SIZE = new Option("swap.size", "Секторов в круге",
             new String[]{"3", "4", "5"}, new String[]{"3", "4", "5"});
@@ -56,7 +67,10 @@ public class Features {
             new Feature("crosshair", "Прицел", "Визуал", "Свой прицел", List.of(CROSS_SHAPE, CROSS_COLOR, CROSS_SIZE)),
             new Feature("zoom", "Зум", "Визуал", "Удерживайте R", List.of(ZOOM)),
             new Feature("fullbright", "Полная яркость", "Визуал", "Видно в темноте", List.of()),
-            new Feature("target", "Панель цели", "HUD", "Ник, здоровье, предмет, зелье", List.of()),
+            new Feature("target", "Панель цели", "HUD", "Ник, здоровье, предмет, зелье", List.of(TARGET_STYLE)),
+            new Feature("killeffects", "Килл-эффекты", "Эффекты", "20 эффектов при убийстве", List.of(KILL_EFFECT, SOUND_VOLUME)),
+            new Feature("hitsounds", "Звук удара", "Эффекты", "Файл: sectorvisual-sounds/hurt.ogg", List.of(HIT_SOUND_VOLUME)),
+            new Feature("deathsounds", "Звук смерти", "Эффекты", "Файл: sectorvisual-sounds/death.ogg", List.of(DEATH_SOUND_VOLUME)),
             new Feature("autorun", "Автобег", "Визуал", "Бег без клавиши спринта", List.of()),
             new Feature("swap", "Круг свапа", "Визуал", "V: круг, G: пара 1 и 2", List.of(SWAP_SIZE)));
 }

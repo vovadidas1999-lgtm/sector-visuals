@@ -35,7 +35,7 @@ public final class KillWatcher {
         Player target = mc.level.getPlayerByUUID(targetId);
         if (target == null || target.isRemoved() || target.getHealth() <= 0) {
             Vec3 position = target != null ? target.position() : targetPosition;
-            Drones.spawn(position.x, position.y, position.z);
+            KillEffects.onKill(position);
             clear();
             return;
         }

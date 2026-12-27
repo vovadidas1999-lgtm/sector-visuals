@@ -90,6 +90,7 @@ public class SectorVisual implements ClientModInitializer {
     }
 
     private void tick(Minecraft mc) {
+        KillEffects.tick(mc);
         while (menuKey.consumeClick()) if (mc.screen == null) mc.setScreen(new MenuScreen());
         while (emoteKey.consumeClick()) playEmote();
         while (friendsKey.consumeClick()) if (mc.screen == null && mc.player != null) mc.setScreen(new FriendsScreen(null));
